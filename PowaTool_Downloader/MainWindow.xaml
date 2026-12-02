@@ -1,0 +1,254 @@
+﻿<Window x:Class="PowaTool_Downloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PowaTool - Công cụ tải media đa nền tảng"
+        Width="930" MinWidth="820"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing"
+        Background="#12151E" Foreground="#F1F5F9"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="11,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="CaretBrush" Value="#38BDF8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="RowLog" Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- THANH TIÊU ĐỀ & CÔNG CỤ HỆ THỐNG -->
+        <Border Grid.Row="0" Background="#1A1F2E" BorderBrush="#2D3548" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#2563EB" CornerRadius="4" Padding="7,2" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <TextBlock Text="POWER" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                        </Border>
+                        <TextBlock x:Name="TxtHeaderSub" Text="CÔNG CỤ TẢI MEDIA ĐA NỀN TẢNG"
+                                   FontSize="13.5" FontWeight="Bold" Foreground="White"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtDepStatus" Text="Đang kiểm tra các thành phần của tool..."
+                               FontSize="12" Foreground="#94A3B8" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <Button x:Name="BtnToggleLog" Grid.Column="1" Content="Hiện nhật ký" Background="#334155" Height="34" Margin="0,0,8,0" Click="BtnToggleLog_Click"/>
+                <Button x:Name="BtnLang" Grid.Column="2" Content="Ngôn ngữ: Tiếng Việt" Background="#475569" Height="34" Margin="0,0,8,0" Click="BtnLang_Click"/>
+                <Button x:Name="BtnUpdateTools" Grid.Column="3" Content="Cập nhật công cụ" Background="#334155" Height="34" Margin="0,0,8,0" Click="BtnUpdateTools_Click"/>
+                <Button x:Name="BtnOpenDownloads" Grid.Column="4" Content="Mở thư mục Downloads" Background="#0D9488" Height="34" Click="BtnOpenDownloads_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- KHUNG CẤU HÌNH TẢI XUỐNG -->
+        <Border Grid.Row="1" Background="#1A1F2E" BorderBrush="#2D3548" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+            <StackPanel>
+                <!-- 1. Chọn chế độ -->
+                <TextBlock x:Name="TxtLblMode" Text="1. Chế độ tải xuống:" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CmbMode" SelectedIndex="0" SelectionChanged="CmbMode_SelectionChanged" Margin="0,0,0,12">
+                    <ComboBoxItem x:Name="MItem0" Content="1. YouTube - Tải Video (MP4)"/>
+                    <ComboBoxItem x:Name="MItem1" Content="2. YouTube - Tải Nhạc MP3 chất lượng cao (kèm ảnh bìa)"/>
+                    <ComboBoxItem x:Name="MItem2" Content="3. YouTube - Tải trọn bộ danh sách phát Video (MP4)"/>
+                    <ComboBoxItem x:Name="MItem3" Content="4. YouTube - Tải trọn bộ danh sách phát Nhạc MP3"/>
+                    <ComboBoxItem x:Name="MItem4" Content="5. Đa nền tảng - Tải Video công khai (TikTok, FB, X, IG, Bilibili...)"/>
+                    <ComboBoxItem x:Name="MItem5" Content="6. Đa nền tảng - Tải Nhạc MP3 (SoundCloud, TikTok, FB, Bilibili...)"/>
+                    <ComboBoxItem x:Name="MItem6" Content="7. Đa nền tảng - Tải Video cần Cookie trình duyệt (FB, IG, Bilibili...)"/>
+                    <ComboBoxItem x:Name="MItem7" Content="8. Tải hàng loạt nhiều liên kết từ tệp links.txt"/>
+                </ComboBox>
+
+                <!-- 2. Nhập liên kết đơn lẻ (Mục 1 - 7) -->
+                <StackPanel x:Name="PanelUrl" Margin="0,0,0,12">
+                    <TextBlock x:Name="TxtLblUrl" Text="2. Đường dẫn liên kết (URL):" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtUrl" Grid.Column="0" Height="34" ToolTip="Dán liên kết video, nhạc hoặc danh sách phát vào đây"/>
+                        <Button x:Name="BtnPaste" Grid.Column="2" Content="Dán liên kết" Background="#334155" Width="105" Height="34" Click="BtnPaste_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Tùy chọn tải hàng loạt từ links.txt (Mục 8) -->
+                <Border x:Name="PanelBatch" Visibility="Collapsed" Background="#12151E" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtLblBatchFmt" Text="Định dạng tải hàng loạt:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RadBatchVideo" Content="Video (MP4)" IsChecked="True" Foreground="White" Margin="0,0,14,0" Checked="BatchType_Changed"/>
+                            <RadioButton x:Name="RadBatchAudio" Content="Nhạc MP3 (kèm ảnh bìa)" Foreground="White" Checked="BatchType_Changed"/>
+                        </StackPanel>
+                        <Button x:Name="BtnEditLinks" Grid.Column="1" Content="Mở / Sửa links.txt" Background="#475569" Height="30" Click="BtnEditLinks_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- Chọn trình duyệt lấy Cookie (Mục 7) -->
+                <StackPanel x:Name="PanelBrowser" Visibility="Collapsed" Margin="0,0,0,12">
+                    <TextBlock x:Name="TxtLblBrowser" Text="Trình duyệt lấy Cookie đăng nhập:" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbBrowser" SelectedIndex="0">
+                        <ComboBoxItem Content="Google Chrome"/>
+                        <ComboBoxItem Content="Microsoft Edge"/>
+                        <ComboBoxItem Content="Brave"/>
+                        <ComboBoxItem Content="Firefox"/>
+                        <ComboBoxItem x:Name="BItem4" Content="Dùng tệp cookies.txt (đặt cùng thư mục phần mềm)"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- 3. Tùy chọn chất lượng & tiện ích Video -->
+                <StackPanel x:Name="PanelVideoOptions">
+                    <TextBlock x:Name="TxtLblQuality" Text="3. Độ phân giải &amp; Tiện ích Video:" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="CmbQuality" Grid.Column="0" SelectedIndex="0" SelectionChanged="CmbQuality_SelectionChanged">
+                            <ComboBoxItem x:Name="QItem0" Content="Cao nhất có sẵn"/>
+                            <ComboBoxItem x:Name="QItem1" Content="Tối đa 1080p (Full HD)"/>
+                            <ComboBoxItem x:Name="QItem2" Content="Tối đa 720p (HD)"/>
+                            <ComboBoxItem x:Name="QItem3" Content="Tối đa 480p (SD)"/>
+                            <ComboBoxItem x:Name="QItem4" Content="Tùy chọn mã luồng (-F)"/>
+                        </ComboBox>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="ChkSubs" Content="Tải phụ đề Việt/Anh (.srt)" Margin="0,0,16,0"/>
+                            <CheckBox x:Name="ChkSponsorBlock" Content="Lọc quảng cáo SponsorBlock"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Nhập mã luồng tùy chọn (-F) -->
+                    <Grid x:Name="PanelCustomFmt" Visibility="Collapsed" Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtCustomFmt" Grid.Column="0" Height="32" ToolTip="Nhập mã định dạng, ví dụ: 137+140 hoặc 22"/>
+                        <Button x:Name="BtnScanFormats" Grid.Column="2" Content="Quét mã luồng (-F)" Background="#475569" Height="32" Click="BtnScanFormats_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Nút hành động chính -->
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="130"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BtnStart" Grid.Column="0" Content="BẮT ĐẦU TẢI XUỐNG" Height="38" FontSize="13.5" Background="#2563EB" Click="BtnStart_Click"/>
+                    <Button x:Name="BtnCancel" Grid.Column="2" Content="Hủy tải" Height="38" FontSize="13.5" Background="#DC2626" IsEnabled="False" Click="BtnCancel_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- THANH TIẾN TRÌNH TRỰC QUAN -->
+        <Border Grid.Row="2" Background="#1A1F2E" BorderBrush="#2D3548" BorderThickness="1" CornerRadius="8" Padding="14">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtCurrentTitle" Text="Sẵn sàng nhận liên kết..." FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TxtItemBadge" Grid.Column="1" Text="" Foreground="#38BDF8" FontWeight="Bold" Margin="10,0,0,0"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,8">
+                    <ProgressBar x:Name="ProgBar" Height="22" Minimum="0" Maximum="100" Value="0" Background="#0F172A" Foreground="#38BDF8" BorderBrush="#334155" BorderThickness="1"/>
+                    <TextBlock x:Name="TxtPercent" Text="0%" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtStatus" Grid.Column="0" Text="Trạng thái: Đang chờ thao tác" Foreground="#94A3B8" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TxtSpeed" Grid.Column="1" Text="Tốc độ: --" Foreground="#34D399" FontSize="12" FontWeight="SemiBold" Margin="14,0,14,0"/>
+                    <TextBlock x:Name="TxtEta" Grid.Column="2" Text="Còn lại: --" Foreground="#FBBF24" FontSize="12" FontWeight="SemiBold"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- KHUNG NHẬT KÝ CHI TIẾT (MẶC ĐỊNH ẨN) -->
+        <Border x:Name="BorderLog" Grid.Row="3" Visibility="Collapsed" Background="#0D1017" BorderBrush="#2D3548" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,12,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,6">
+                    <TextBlock x:Name="TxtLogHeader" Text="Nhật ký tiến trình:" FontSize="11.5" Foreground="#64748B" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button x:Name="BtnClearLog" Content="Xóa nhật ký" Background="#1E293B" Foreground="#94A3B8" FontSize="11" Padding="8,2" HorizontalAlignment="Right" Click="BtnClearLog_Click"/>
+                </Grid>
+                <TextBox x:Name="TxtLog" Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="#CBD5E1"
+                         FontFamily="Consolas" FontSize="11.5" IsReadOnly="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
