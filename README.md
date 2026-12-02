@@ -1,6 +1,6 @@
 # PowaTool_Downloader
 
-**PowaTool - Multi-Platform Media Downloader** là ứng dụng desktop xây dựng trên nền tảng **C# WPF**, hỗ trợ tải video, trích xuất nhạc MP3, tải danh sách phát và tải hàng loạt từ YouTube cùng nhiều nền tảng phổ biến khác như TikTok, Facebook, X, Instagram, Bilibili và SoundCloud. Giao diện được thiết kế theo phong cách hiện đại và hỗ trợ đầy đủ **song ngữ Tiếng Việt / Tiếng Anh** trên toàn bộ các thành phần.
+**PowaTool - Multi-Platform Media Downloader** là ứng dụng desktop xây dựng trên nền tảng **C# WPF**, hỗ trợ tải video, trích xuất nhạc MP3, tải danh sách phát và tải hàng loạt từ YouTube cùng nhiều nền tảng phổ biến khác như TikTok, Facebook, X, Instagram, Bilibili, SoundCloud và rất nhiều. Giao diện được thiết kế theo phong cách hiện đại và hỗ trợ đầy đủ **song ngữ Tiếng Việt / Tiếng Anh** trên toàn bộ các thành phần.
 
 ### Tính năng chính
 
@@ -18,3 +18,8 @@
 * `links.txt`: Chứa danh sách liên kết phục vụ chế độ tải hàng loạt (các dòng bắt đầu bằng `#` sẽ được bỏ qua tự động).
 * `cookies.txt`: Tùy chọn đặt cùng thư mục ứng dụng nếu muốn dùng cookie thủ công thay vì lấy trực tiếp từ trình duyệt.
 * `yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`, `deno.exe`: Các thành phần xử lý tải xuống, ghép luồng, chuyển đổi định dạng và hỗ trợ trích xuất dữ liệu.
+
+### Những trang web mà yt-dlp hỗ trợ tải (tại GitHub của người phát triển)
+https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md
+
+
