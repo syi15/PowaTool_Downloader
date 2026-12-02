@@ -1,4 +1,4 @@
-# PowaTool_Downloader
+# PowaTool Media Downloader
 
 **PowaTool - Multi-Platform Media Downloader** là ứng dụng desktop xây dựng trên nền tảng **C# WPF**, hỗ trợ tải video, trích xuất nhạc MP3, tải danh sách phát và tải hàng loạt từ YouTube cùng nhiều nền tảng phổ biến khác như TikTok, Facebook, X, Instagram, Bilibili, SoundCloud và rất nhiều. Giao diện được thiết kế theo phong cách hiện đại và hỗ trợ đầy đủ **song ngữ Tiếng Việt / Tiếng Anh** trên toàn bộ các thành phần.
 
